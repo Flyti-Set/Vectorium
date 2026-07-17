@@ -1,0 +1,192 @@
+@import "tailwindcss";
+
+:root {
+  --background: #050816;
+  --background-secondary: #0a1026;
+  --surface: rgba(16, 24, 52, 0.72);
+  --surface-light: rgba(255, 255, 255, 0.06);
+  --primary: #8b5cf6;
+  --primary-light: #a78bfa;
+  --secondary: #4f46e5;
+  --accent: #22d3ee;
+  --text: #f8fafc;
+  --text-muted: #a8b0c5;
+  --border: rgba(167, 139, 250, 0.22);
+  --brand-gradient: linear-gradient(135deg, #4f46e5 0%, #8b5cf6 48%, #22d3ee 100%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 18% 8%, rgba(79, 70, 229, 0.22), transparent 32rem),
+    radial-gradient(circle at 82% 2%, rgba(34, 211, 238, 0.14), transparent 30rem),
+    linear-gradient(180deg, #03050f 0%, var(--background) 42%, #050716 100%);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+body::before {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  content: "";
+  background-image:
+    radial-gradient(circle, rgba(248, 250, 252, 0.48) 0 1px, transparent 1.5px),
+    radial-gradient(circle, rgba(34, 211, 238, 0.28) 0 1px, transparent 1.5px);
+  background-position:
+    0 0,
+    42px 28px;
+  background-size:
+    96px 96px,
+    132px 132px;
+  opacity: 0.13;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+::selection {
+  background: rgba(139, 92, 246, 0.38);
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 3px solid rgba(34, 211, 238, 0.72);
+  outline-offset: 3px;
+}
+
+.glass {
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(16, 24, 52, 0.78), rgba(10, 16, 38, 0.68));
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.38);
+  backdrop-filter: blur(18px);
+}
+
+.glass-soft {
+  border: 1px solid rgba(167, 139, 250, 0.16);
+  background: rgba(255, 255, 255, 0.045);
+  backdrop-filter: blur(14px);
+}
+
+.brand-gradient {
+  background-image: var(--brand-gradient);
+}
+
+.text-gradient {
+  background: var(--brand-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.cta-glow {
+  box-shadow:
+    0 0 0 1px rgba(167, 139, 250, 0.26) inset,
+    0 14px 34px rgba(79, 70, 229, 0.35),
+    0 0 34px rgba(34, 211, 238, 0.12);
+}
+
+.orbit-shell {
+  position: relative;
+  isolation: isolate;
+}
+
+.orbit-shell::before,
+.orbit-shell::after {
+  position: absolute;
+  inset: 11%;
+  z-index: -1;
+  border: 1px solid rgba(34, 211, 238, 0.16);
+  border-radius: 999px;
+  content: "";
+  transform: rotate(-16deg);
+}
+
+.orbit-shell::after {
+  inset: 3%;
+  border-color: rgba(167, 139, 250, 0.15);
+  transform: rotate(18deg);
+}
+
+.hero-sphere {
+  background:
+    radial-gradient(circle at 38% 28%, rgba(255, 255, 255, 0.92), rgba(167, 139, 250, 0.36) 15%, transparent 31%),
+    radial-gradient(circle at 68% 66%, rgba(34, 211, 238, 0.38), transparent 28%),
+    linear-gradient(145deg, rgba(79, 70, 229, 0.94), rgba(5, 8, 22, 0.78) 54%, rgba(34, 211, 238, 0.3));
+  box-shadow:
+    0 0 0 1px rgba(167, 139, 250, 0.26) inset,
+    0 0 60px rgba(79, 70, 229, 0.42),
+    0 0 90px rgba(34, 211, 238, 0.18);
+}
+
+.field {
+  min-height: 3rem;
+  width: 100%;
+  border: 1px solid rgba(167, 139, 250, 0.24);
+  border-radius: 18px;
+  background: rgba(4, 7, 20, 0.62);
+  padding: 0.8rem 0.95rem;
+  color: var(--text);
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    background-color 160ms ease;
+}
+
+.field:focus {
+  border-color: rgba(34, 211, 238, 0.68);
+  background: rgba(6, 10, 28, 0.9);
+  box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.1);
+  outline: none;
+}
+
+.field::placeholder {
+  color: rgba(168, 176, 197, 0.72);
+}
+
+.field-error {
+  border-color: rgba(248, 113, 113, 0.72);
+}
+
+.section-pad {
+  padding-block: clamp(4.5rem, 8vw, 7.5rem);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
